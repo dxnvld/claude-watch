@@ -1,6 +1,6 @@
 # Hechos y fuentes
 
-La narración es el guion del encargo, palabra por palabra, salvo la frase de la escritura, cambiada a petición tuya por: "According to the Sioux City Public Museum, a deed to Barbour was drawn up seven days before the raffle." Los hechos vienen del encargo. Las fuentes de abajo se consultaron el 24 de diciembre de 2026 para el episodio anterior sobre la misma casa.
+La narración es el guion del encargo, palabra por palabra, salvo dos cambios que pediste. Se quitó "In 1900, Sioux City businessman" (lugar y año salen en el rótulo). La frase de la escritura es ahora: "According to the Sioux City Public Museum, a deed to Barbour was drawn up seven days before the raffle." Los hechos vienen del encargo. Las fuentes de abajo se consultaron el 24 de diciembre de 2026 para el episodio anterior sobre la misma casa.
 
 | Dato en el video | Fuente |
 |---|---|

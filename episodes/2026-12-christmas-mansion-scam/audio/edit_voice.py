@@ -2,7 +2,8 @@
 import json,subprocess,numpy as np,soundfile as sf,librosa
 SR=48000;TEMPO=1.08;LEAD=.10
 y=librosa.load('nolan_raw.mp3',sr=SR)[0]
-P=[(1.233,1.335,.10),(3.658,4.110,.30),(5.687,6.447,.28),(7.460,7.711,.15),(11.139,11.544,.24),(13.435,13.833,.22),(16.676,17.151,.24),(19.468,19.903,.22),(20.899,21.146,.15),(24.565,24.971,.24),(26.574,27.018,.66),(27.672,27.898,.34),(28.698,29.320,.36),(30.080,30.298,.15),(35.318,35.839,.26),(37.075,37.607,.28),(45.680,46.159,.26),(46.740,46.914,.12),(47.847,48.313,.30),(49.511,49.941,.30),(50.570,50.762,.22),(52.299,52.493,.16)]
+# de 5.687 a 9.02 se salta "In 1900, Sioux City businessman": fecha y lugar solo en el rotulo
+P=[(1.233,1.335,.10),(3.658,4.110,.30),(5.687,9.02,.40),(11.139,11.544,.42),(13.435,13.833,.22),(16.676,17.151,.24),(19.468,19.903,.22),(20.899,21.146,.15),(24.565,24.971,.24),(26.574,27.018,.66),(27.672,27.898,.34),(28.698,29.320,.36),(30.080,30.298,.15),(35.318,35.839,.26),(37.075,37.607,.28),(45.680,46.159,.26),(46.740,46.914,.12),(47.847,48.313,.30),(49.511,49.941,.30),(50.570,50.762,.22),(52.299,52.493,.16)]
 # Frase del museo: toma aparte (misma voz) en lugar de "Property records ... happened."
 A,B,na,nb=37.40,45.92,2.20,8.80;ins=nb-na;z=librosa.load('nolan_museum.mp3',sr=SR)[0]*10**(1.4/20)
 y=np.concatenate([y[:int(A*SR)],z[int(na*SR):int(nb*SR)],y[int(B*SR):]]);sh=lambda t:t if t<A else t-B+A+ins;mu=lambda t:t-na+A
@@ -20,8 +21,8 @@ def m(t):
     for s,e,p in mp:
         if t<=e: return (p+max(t-s,0))/TEMPO
     return (mp[-1][2]+t-mp[-1][0])/TEMPO
-S="Imagine winning a 21-room MANSION | on Christmas Eve... | for just ONE dollar. | In 1900, | Sioux City businessman John Peirce | was completely broke. | So he came up with a wild plan: | raffle off his luxury estate | for a buck a ticket. | Nearly 40,000 people bought in. | And on Christmas Eve, | a jeweler named Bert Bills | was announced as the lucky winner. | Best Christmas ever, | right? | Well... | not exactly. | Days later, | officials suddenly claimed | New York MILLIONAIRE William Barbour | actually held the winning ticket. | Here's where it gets shady. | According to the Sioux City Public Museum, | a deed to Barbour was drawn up | SEVEN DAYS before the raffle. | Plus, | Peirce owed him money. | Bills never got the house. | So... | was this a holiday miracle, | or the ultimate Christmas SCAM?"
-w=[dict(x,s=sh(x['s']),e=sh(x['e'])) for x in json.load(open('raw_words.json')) if not A<x['s']<B];k=next(i for i,x in enumerate(w) if x['s']>A)
+S="Imagine winning a 21-room MANSION | on Christmas Eve... | for just ONE dollar. | John Peirce | was completely broke. | So he came up with a wild plan: | raffle off his luxury estate | for a buck a ticket. | Nearly 40,000 people bought in. | And on Christmas Eve, | a jeweler named Bert Bills | was announced as the lucky winner. | Best Christmas ever, | right? | Well... | not exactly. | Days later, | officials suddenly claimed | New York MILLIONAIRE William Barbour | actually held the winning ticket. | Here's where it gets shady. | According to the Sioux City Public Museum, | a deed to Barbour was drawn up | SEVEN DAYS before the raffle. | Plus, | Peirce owed him money. | Bills never got the house. | So... | was this a holiday miracle, | or the ultimate Christmas SCAM?"
+w=[dict(x,s=sh(x['s']),e=sh(x['e'])) for x in json.load(open('raw_words.json')) if not A<x['s']<B and not 5.7<x['s']<8.84];k=next(i for i,x in enumerate(w) if x['s']>A)
 w[k:k]=[dict(x,s=mu(x['s']),e=mu(x['e'])) for x in json.load(open('museum_words.json')) if 2.5<x['s']<8.5];r=[]
 for x in w:
     if x['w']==',000': r[-1]['e']=x['e'];continue

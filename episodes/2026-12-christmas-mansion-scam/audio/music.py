@@ -24,14 +24,14 @@ for i in range(14): n('D',54,T['xmas']+i*.14,.05,60-(i%2)*18)
 chord(BRS,[45,57,61,64,69],O+.1,.8,100);n(BELL,85,O+.1,1.4,96);n('D',49,O+.1,1,90)
 for i,p in enumerate([69,73,76,81,85,88]): n(GLO,p,O+.1+i*.05,.5,92)
 # B Peirce presumido: fagot y pizzicato; al voltear la cartera, se cae
-F=T['s2']+1.22;b=bar(T['s2'],F,4)
+F=T['flip'];b=bar(T['s2'],F,2)
 for i,t in enumerate(b[:-1]): n(TUBA,[38,45,38,45][i],t,.18,88);chord(PIZ,[62,66,69],t+.15,.12,74)
-for i,p in enumerate([62,66,69,74]): n(BAS,p,T['s2']+.05+i*.28,.22,86)
+for i,p in enumerate([62,66,69,74]): n(BAS,p,T['s2']+.05+i*.18,.22,86)
 b=bar(F,T['broke']-.05,8)
 for i,t in enumerate(b[:-1]): n(PIZ,[57,56,55,54,53,52,51,50][i],t,.12,88);i%2==0 and n(XYL,[81,80,79,78][i//2],t,.1,66)
 # arruinado: trombon con sordina bajando, original
 t=T['broke']+.1;n(TIMP,36,t,.8,116);chord(TREM,[41,48,53,56],t,T['plan']-t-.2,70)
-for i,p in enumerate([57,56,55,54]): n(TBN,p,t+.1+i*.27,.25 if i<3 else .5,94-i*4)
+for i,p in enumerate([57,56,55,54]): n(TBN,p,t+.1+i*.17,.16 if i<3 else .5,94-i*4)
 # C idea
 I=T['plan']+.06
 for i,p in enumerate([67,71,74,79,83,86]): n(GLO,p,I+i*.045,.6,98)

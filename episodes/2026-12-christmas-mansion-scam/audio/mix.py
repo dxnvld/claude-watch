@@ -104,7 +104,7 @@ d0=T['deed'];put(whoosh(.28,350,2600,.9),d0+.16,-10,name='escritura');put('slam_
 for i in range(2): put(tick(1300),d0+.46+i*.05,-12,(-1)**i*.4,name='chincheta')
 mk=band(rng.standard_normal(int(.38*SR)),1500,6000)*np.sin(np.pi*np.linspace(0,1,int(.38*SR)))/4
 for q in(T['deedw']+.02,T['trans']+.5,T['to']+.1): put(mk,q,-10,name='marcador')
-put(pop(520),T['trans'],-14,name='placa');put(whoosh(.4,250,1500,.7),T['date']-.34,-13,name='zoom');put(band(rng.standard_normal(int(.42*SR)),900,4500)*(.4+.6*abs(np.sin(np.linspace(0,9,int(.42*SR)))))/4,T['date']+.02,-7,name='circulo rojo');put(boom(.6,100,45),T['date']+.1,-8,name='fecha')
+put(pop(520),T['deed']+.6,-14,name='placa');put(whoosh(.4,250,1500,.7),T['date']-.34,-13,name='zoom');put(band(rng.standard_normal(int(.42*SR)),900,4500)*(.4+.6*abs(np.sin(np.linspace(0,9,int(.42*SR)))))/4,T['date']+.02,-7,name='circulo rojo');put(boom(.6,100,45),T['date']+.1,-8,name='fecha')
 for i in range(14): put(tick(1700 if i%2 else 1350),U+.5+i*.52,-21,name='tictac') if U+.5+i*.52<T['seven']-.4 else None
 S7=T['seven'];put(riser(.75),S7-.68,-12,name='riser');put(boom(1.1,100,36),S7+.12,-3,wet=.25,name='SEVEN DAYS')
 for i in range(7): put(pop(420+70*i),S7+.12+(i+.5)*.09,-12,(i/3-1)*.7,name='dia '+str(i+1))

@@ -20,6 +20,6 @@ Hace falta Node con Playwright, Python con numpy, scipy, soundfile, librosa y mi
 | Tiempos y subtítulos | `src/timeline.js` |
 | Portada | `src/cover.js` |
 | Música / efectos y mezcla | `audio/music.py` / `audio/mix.py` |
-| Voz | `audio/nolan_raw.mp3` y `audio/edit_voice.py` |
+| Voz | `audio/nolan_raw.mp3`, `audio/nolan_museum.mp3` (frase del museo) y `audio/edit_voice.py` |
 
 Pistas separadas de voz, música y efectos: `audio/stem_*.wav`.

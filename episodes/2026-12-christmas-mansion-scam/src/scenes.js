@@ -28,7 +28,7 @@ function s1(t){const hit=t-HIT,on=t-T.one,z=lerp(0,.55,smooth(t/1.1)),z2=hit>0?l
  const out=on>-.1; // la moneda vuelve a saltar en "ONE dollar"
  exterior(t,{lit:1,seq:hit,bulbs:1,sleigh:t-T.xmas});
  const a=t*9.2,fall=inv(.72,HIT,t),bob=22*sin(t*5),big=lerp(2.02,1.86,t/.7);
- if(t<HIT){fillR(0,0,W,H,`rgba(10,5,48,${.42*(1-fall)})`);alpha((1-fall)*.5,()=>rays(540,830,t,14,'#BFD0FF',.35));speed(t,540,830,22,'#EEF3FF',.28*(1-fall))}
+ if(t<HIT){fillR(0,0,W,H,`rgba(10,5,48,${.42*(1-fall)})`);alpha((1-fall)*.5,()=>rays(540,830,t,14,'#FFD98A',.35));speed(t,540,830,22,'#FFF3CF',.28*(1-fall))}
  if(hit<0){const y=lerp(830+bob,1590,eIn(fall)),s=lerp(big,.62,eIn(fall));coin(540,y,s,a,lerp(.12,0,fall),{gl:.42});for(let i=0;i<9;i++){const q=t*3+i*1.7,r=330+90*sin(i*3+t*6);star4(540+cos(q)*r,y+sin(q)*r*.9,16+12*sin(t*20+i*2),(1-fall),'#fff')}}
  else{const w=.22*Math.exp(-hit*5)*sin(hit*38);
   if(!out)layer(1.7,()=>{shadow(540,1640,190,34,.5);at(540,1650,w+.1,1,()=>coin(0,-86,.6,.38,0,{gl:.3}));shp('M330 1668Q420 1606 540 1616Q660 1606 760 1668Q800 1720 540 1716Q280 1720 330 1668Z','#EDF1FF',0)});
@@ -248,7 +248,7 @@ function s6(t){const u=t-T.susp,d=t-T.deed; // tablero y luego acercamiento cont
  if(d<0)slam('SHADY...',540,205,150,u-.55,{r:-.03});
  if(u<1.6){const q=clamp((u-.45)/1.1),x=lerp(1350,-420,smooth(q)),y=lerp(1250,820,q)-160*sin(q*PI);if(q>0&&q<1)at(x,y,-.5,1,()=>{line([[0,150],[0,400]],INK,64);line([[0,170],[0,392]],'#7a3a1a',42);shp(circ(0,0,150),'rgba(190,225,255,.2)',34);g.strokeStyle='#E9B44C';g.lineWidth=18;g.stroke(circ(0,0,150));line([[-86,-60],[-40,-104]],'rgba(255,255,255,.8)',14)})}
  if(d>.5)at(540,1590,0,back((d-.5)/.25),()=>{const s='RE-CREATION · SOURCE: SIOUX CITY PUBLIC MUSEUM',w=tw(s,31,{f:'Elite'})+50;shp(rr(-w/2,-30,w,60,10),'rgba(20,10,60,.85)',5);txt(s,0,2,31,{f:'Elite',c:'#F4ECD8'})});
- if(t<T.date-.1)tag('APPEARED TO TRANSFER','THE MANSION TO BARBOUR',540,215,t-T.trans+.02,{sz:58})}
+ if(t<T.date)tag('DEED DRAWN UP','COMPLETED TRANSFER NOT PROVEN',540,215,d-.6,{sz:62})}
 // linea de tiempo
 function rubber(a,b,x,y,r,u){if(u<=0)return;const k=u<.12?lerp(3.4,.94,eIn(u/.12)):lerp(.94,1,elast((u-.12)/.4));alpha(inv(0,.05,u),()=>at(x,y,r,k,()=>{shp(rr(-470,-205,940,410,34),'rgba(255,240,225,.92)',0);g.strokeStyle='#D6281E';g.lineWidth=26;g.stroke(rr(-452,-187,904,374,24));g.lineWidth=8;g.stroke(rr(-420,-157,840,314,12));txt(a,0,-68,114,{c:'#D6281E',sp:-2});txt(b,0,72,150,{c:'#D6281E',sp:4});g.save();g.globalCompositeOperation='source-atop';for(let i=0;i<150;i++){g.fillStyle='rgba(255,240,225,.75)';g.fillRect(rnd(i)*900-450,rnd(i*3)*370-185,3+12*rnd(i*5),2+3*rnd(i*7))}g.restore()}))}
 function s6c(t){const u=t-T.seven,b=t-T.before,r=t-T.raf,k1=shake(t,T.seven+.12,24,.4),k2=shake(t,T.before+.12,50,.6);setCam({z:.02+.06*smooth(u/2.4)+.05*eOut(b/.3),sx:k1[0]+k2[0],sy:k1[1]+k2[1],r:b>.1?.014*Math.exp(-(b-.1)*6)*sin(b*50):0});
@@ -258,8 +258,8 @@ function s6c(t){const u=t-T.seven,b=t-T.before,r=t-T.raf,k1=shake(t,T.seven+.12,
   line([[L[0]-120,1292],[R[0]+120,1292]],INK,26);line([[L[0]-120,1292],[lerp(L[0]-120,R[0]+120,eIO(u/.6)),1292]],b>.12?'#FF5A4A':GOLD,14);for(let i=0;i<8;i++){const X=lerp(L[0],R[0],i/7);line([[X,1274],[X,1310]],CREAM,i%7?5:12)}
   for(let i=0;i<7;i++){const x0=lerp(L[0],R[0],i/7),x1=lerp(L[0],R[0],(i+1)/7),q=clamp(prog-i);if(q<=0)continue;for(const[c,w]of[[INK,22],[b>.12?'#FF5A4A':GOLD,11]]){g.beginPath();for(let j=0;j<=16*q;j++){const v=j/16;const X=lerp(x0,x1,v),Y=850-90*sin(PI*v);j?g.lineTo(X,Y):g.moveTo(X,Y)}g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.stroke()}if(q>=.5){const m=(x0+x1)/2;at(m,716,0,back((q-.5)/.5),()=>{shp(circ(0,0,34),b>.12?RED:'#37B7A5',7);txt(String(i+1),0,3,40,{c:CREAM})})}}
   calpage(L[0],L[1],1.3*back(u/.2,1.3),'17',{r:-.04});if(u>.3)calpage(R[0],R[1],1.3*back((u-.3)/.22,1.3),'24',{r:.04,c:'#2E8B57'});
-  const pl=(x,a,c,v,p=1)=>at(x,1390,0,back(v/.2)*p,()=>{shp(rr(-204,-62,408,130,12),c,9);txt('DEC '+(x<540?17:24)+', 1900',0,-24,46,{f:'Elite',c:'#FFE9C8'});txt(a,0,32,48,{c:CREAM})});
-  pl(L[0],'DEED SIGNED',RED,u-.12);pl(R[0],'RAFFLE','#2E8B57',u-.42,r>0?1+.16*sin(clamp(r/.25)*PI):1)});
+  const pl=(x,a,c,v,p=1)=>at(x,1390,0,back(v/.2)*p,()=>{shp(rr(-204,-62,408,130,12),c,9);txt('DEC '+(x<540?17:24)+', 1900',0,-24,46,{f:'Elite',c:'#FFE9C8'});txt(a,0,32,41,{c:CREAM})});
+  pl(L[0],'DEED DRAWN UP',RED,u-.12);pl(R[0],'RAFFLE','#2E8B57',u-.42,r>0?1+.16*sin(clamp(r/.25)*PI):1)});
  if(b<0)slam('SEVEN DAYS...',540,300,132,u,{r:-.03,c:CREAM});
  rubber('SEVEN DAYS','BEFORE',540,430,-.07,b);if(b>.1)burst(t,T.before+.11,46,540,430,{v:1500,gr:1200,sz:13,c:['#D6281E','#FF6A55'],spread:TAU,life:.7,seed:40});
  for(const[q,m]of[[b,.7]])if(q>.1&&q<.2)fillR(0,0,W,H,`rgba(255,240,210,${m*(1-(q-.1)/.1)})`)}
@@ -290,7 +290,7 @@ function s7(t){const u=t-T.so,G=t-T.give,X=t-T.scam,lp=inv(END-.42,END,t),e=eIO(
  layer(1.9,()=>{for(let i=0;i<7;i++){const x=((i*260+t*50)%1900)-400;g.fillStyle=rg(x,1560,380,[0,'rgba(170,160,240,.22)'],[1,'rgba(170,160,240,0)']);g.globalAlpha=1-e;g.fillRect(x-380,1180,760,760)}});
  // el boleto flota desde la puerta hacia la camara; al final gira y es la moneda del comienzo
  const fl=eOut(u/1.5),x=540+lerp(150*sin(u*3.2),8*sin(t*1.7),fl)*(1-e),y=lerp(1150,830,fl)+16*sin(t*2.1)*(1-e),tilt=lerp(.5*sin(u*4),-.07+.05*sin(t*1.4),fl),sc=lerp(.16,1.5,fl)*(1+.06*smooth((u-1.5)/3)),pul=1+.05*max(sin(clamp(G/.25)*PI),sin(clamp(X/.25)*PI));
- glow(540,830,820,X>0?'#FF5A4A':G>0?'#6CFFB0':'#FFC45A',.42*(1-e));alpha(e,()=>{rays(540,830,0,14,'#BFD0FF',.35*.5);speed(0,540,830,22,'#EEF3FF',.28)});
+ glow(540,830,820,X>0?'#FF5A4A':G>0?'#6CFFB0':'#FFC45A',.42*(1-e));alpha(e,()=>{rays(540,830,0,14,'#FFD98A',.35*.5);speed(0,540,830,22,'#FFF3CF',.28)});
  if(lp<.5){const f=eIn(lp/.5)*PI/2;ticket(x,lerp(y,830,lp*2),sc*pul,tilt*(1-lp*2),{flip:f+(1-fl)*1.1*sin(u*5),sh:lp<=0,stamp:lp>0?0:.8*back((u-1.3)/.22)})}
  else{const q=eOut((lp-.5)/.5);coin(540,830,2.02*lerp(.8,1,q),lerp(-PI/2,0,q),.12*q,{gl:.42});for(let i=0;i<9;i++){const p=i*1.7,r=330+90*sin(i*3);star4(540+cos(p)*r,830+sin(p)*r*.9,16+12*sin(i*2),q,'#fff')}}
  if(lp<=0){if(G<0)tag('SETTLED PRIVATELY · JANUARY 1901','NO COURT EVER RULED ON IT',540,235,u-.3,{sz:44});slam('GIVEAWAY',540,235,158,G,{r:-.035,c:'#8CF0B4'});slam('OR SCAM?',540,412,186,X,{r:.03,c:'#FF6A55',sh:'#5a0a20'})}}

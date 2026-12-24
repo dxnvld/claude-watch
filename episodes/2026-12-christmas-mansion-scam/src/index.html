@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:ArchivoBlack;src:url(../fonts/ArchivoBlack-Regular.ttf)}
+@font-face{font-family:Jost;src:url(../fonts/Jost.ttf);font-weight:100 900}
+@font-face{font-family:Elite;src:url(../fonts/SpecialElite-Regular.ttf)}
+@font-face{font-family:Rye;src:url(../fonts/Rye-Regular.ttf)}
+@font-face{font-family:Script;src:url(../fonts/GreatVibes-Regular.ttf)}
+body{margin:0;background:#111}canvas{height:100vh}</style><canvas id=c></canvas>
+<script src=engine.js></script><script src=rig.js></script><script src=props.js></script><script src=words.js></script><script src=timeline.js></script><script src=scenes.js></script><script src=cover.js></script>
+<script>window.ready=Promise.all(['ArchivoBlack','900 20px Jost','Elite','Rye','Script'].map(f=>document.fonts.load(f.includes('px')?f:'20px '+f))).then(()=>true)</script>

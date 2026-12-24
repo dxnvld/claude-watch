@@ -1,0 +1,7 @@
+out/*.mp4
+out/render.log
+audio/*_raw.wav
+audio/stem_*.wav
+audio/raw_words.json
+__pycache__/
+out/*.zip

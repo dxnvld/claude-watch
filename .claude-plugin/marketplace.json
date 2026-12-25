@@ -16,6 +16,12 @@
       "source": "./",
       "category": "productivity",
       "homepage": "https://github.com/taoufik123-collab/claude-watch"
+    },
+    {
+      "name": "pluma",
+      "description": "El código que Claude escribe, en vivo, en un panel junto al chat. Cada archivo terminado se vuelve una pluma del ala de la sesión.",
+      "source": "./pluma",
+      "category": "productivity"
     }
   ]
 }

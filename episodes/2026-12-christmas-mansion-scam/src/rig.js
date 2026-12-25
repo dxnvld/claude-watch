@@ -84,9 +84,13 @@ function torso(d,t){const c=d.suit||'#3E54B8',k=d.wide||1;g.save();g.scale(k,1);
  if(d.apron){shp('M-52 70L52 70L70 262L-70 262Z',d.apron,7);line([[-50,70],[-44,-6]],d.apron,10);line([[50,70],[44,-6]],d.apron,10);shp(rr(-34,150,68,48,8),mix(d.apron,'#17113f',.15),6)}
  if(d.chain){g.beginPath();g.moveTo(-50,170);g.quadraticCurveTo(-26,206,0,168);g.strokeStyle=INK;g.lineWidth=11;g.stroke();g.strokeStyle=GOLD;g.lineWidth=5;g.stroke()}
  g.restore()}
-// piernas con pie plantado; walk en ciclos, step = largo de paso
-function legs(d,o={}){const c=d.pants||'#2b2465',y0=236;const fx=o.feet||[[-44,y0+186,0],[44,y0+186,0]];fx.forEach((f,i)=>{const s=i?1:-1,q=ik(s*44,y0,f[0],f[1],96,96,o.bend??(o.dir?-o.dir:s*.6));blob([{p:[[s*44,y0],q.e,q.h],w:58}],i?mix(c,'#0c0730',.25):c,7);at(q.h[0],q.h[1],f[2]||0,1,()=>{const D=o.dir||s;g.scale(D,1);shp('M-30-10L26-10C62-6 76 12 74 28L-32 28Z',d.shoe||'#1d1440',7);line([[-30,28],[72,28]],'#0b0628',8)})})}
-function walkFeet(ph,step,lift=46,y=422){return[0,1].map(i=>{const u=((ph+i*.5)%1+1)%1;if(u<.5){return[lerp(step/2,-step/2,u*2)+(i?10:-10),y,0]}const v=(u-.5)*2;return[lerp(-step/2,step/2,smooth(v))+(i?10:-10),y-lift*sin(PI*v),.32*sin(PI*v)*(v<.5?1:-.6)]})}
+// piernas: muslo + pantorrilla unidos en la rodilla. De pie van rectas y paralelas; al acortarse, la rodilla dobla
+// siempre hacia el mismo lado: hacia delante si camina (o.dir), hacia fuera si esta de frente (.65: ahi parte de la flexion viene hacia la camara)
+const HIP=44,FOOT=422;
+function legs(d,o={}){const c=d.pants||'#2b2465',y0=236,L=93;(o.feet||[[-HIP,FOOT,0],[HIP,FOOT,0]]).forEach((f,i)=>{const s=i?1:-1,D=o.dir||s,S=[s*HIP,y0],dx=f[0]-S[0],dy=f[1]-y0,l=Math.hypot(dx,dy),b=Math.sqrt(max(0,L*L-l*l/4))*D/l*(o.dir?1:.65),K=[S[0]+dx/2+dy*b,y0+dy/2-dx*b];window.LEGLOG?.(s,S,K,f,o.dir);blob([{p:[S,K,[f[0],f[1]]],w:58}],i?mix(c,'#0c0730',.25):c,7);at(f[0],f[1],f[2]||0,1,()=>{g.scale(D,1);shp('M-30-10L26-10C62-6 76 12 74 28L-32 28Z',d.shoe||'#1d1440',7);line([[-30,28],[72,28]],'#0b0628',8)})})}
+// paso: cada pie va y viene por debajo de su cadera, sin cruzar al otro lado. ph=.25 o .75 = los dos pies bajo la cadera
+const walkDrop=ph=>6*abs(cos(ph*TAU)); // el cuerpo baja un poco cuando los pies estan separados
+function walkFeet(ph,step,lift,dir=1){return[-1,1].map((s,i)=>{const u=((ph+i*.5)%1+1)%1,v=u*2-1,sw=u>=.5;return[s*HIP+dir*step*(sw?smooth(v)-.5:.5-u*2),FOOT-walkDrop(ph)-(sw?lift*sin(PI*v):0),sw?dir*.32*sin(PI*v)*(v<.5?1:-.6):0]})}
 // persona completa. o: {ex, armL, armR, tilt, legs, bob, order}
 function person(d,x,y,k,t,o={}){const sk=SK[d.sk||'a'],sl=d.sleeve||(d.apron?CREAM:d.suit||'#3E54B8'),ex=typeof o.ex==='string'?EX[o.ex]:(o.ex||EX.flat),sd=d.seed||0,br=1+.007*sin(t*2.6+sd);const out={};
  at(x,y+(o.bob||0),o.lean||0,k,()=>{g.scale((o.flip?-1:1)*(o.sq?1/o.sq:1),o.sq||1);

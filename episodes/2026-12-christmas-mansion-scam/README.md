@@ -6,6 +6,7 @@ Short vertical de 1080×1920 a 60 fps, hecho por código.
 - **Rehacer el video:** `./render.sh out/nuevo.mp4` (unos minutos)
 - **Ver cuadros sueltos:** `node sheet.js hoja.jpg 1.2 5.0 40:42:0.1`
 - **Buscar brazos que saltan entre cuadros:** `node armcheck.js 60`
+- **Comprobar las piernas (rectas de pie, sin cruzarse, rodilla hacia su lado):** `node legcheck.js`
 - **Rehacer portada:** `node cover.js out/cover.png`
 - **Rehacer subtítulos:** `node docs/make_srt.js > out/subtitles_en.srt`
 - **Verlo en el navegador:** abre `src/index.html` y escribe `draw(12.5)` en la consola.

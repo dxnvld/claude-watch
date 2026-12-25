@@ -10,6 +10,6 @@ A $1 ticket. A 21-room mansion. A Christmas controversy nobody saw coming. Disco
 Would you have bought a $1 ticket for this mansion? 👀
 
 **Archivos**
-- Video: `out/NFH_christmas_mansion_scam_FINAL_v3.mp4`
+- Video: `out/NFH_christmas_mansion_scam_FINAL_v4.mp4` (publicado el 25 de diciembre de 2026: https://www.youtube.com/shorts/t4MkX0ROwzY)
 - Cover: `out/cover.png` (1080×1920). Si YouTube no deja subir imagen propia en el Short, usa el cuadro del segundo 2.
 - Subtítulos: `out/subtitles_en.srt`

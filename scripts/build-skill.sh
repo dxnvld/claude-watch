@@ -29,6 +29,7 @@ zip -d "$OUT" \
   "watch/hooks/*" \
   "watch/commands/*" \
   "watch/.claude-plugin/*" \
+  "watch/pluma/*" \
   > /dev/null 2>&1 || true
 
 COUNT=$(unzip -l "$OUT" | tail -1 | awk '{print $2}')

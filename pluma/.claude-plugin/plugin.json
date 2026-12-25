@@ -1,0 +1,6 @@
+{
+  "name": "pluma",
+  "version": "0.1.0",
+  "description": "El código que Claude escribe, en vivo: cada línea es una barba y cada archivo una pluma del ala.",
+  "types": "./types/index.d.ts"
+}

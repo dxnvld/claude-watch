@@ -1,9 +1,16 @@
 {
   "enabledPlugins": {
     "lemo-opuscar@lemolab": true,
+    "pluma@claude-watch": true,
     "ponytail@ponytail": true
   },
   "extraKnownMarketplaces": {
+    "claude-watch": {
+      "source": {
+        "source": "github",
+        "repo": "dxnvld/claude-watch"
+      }
+    },
     "lemolab": {
       "source": {
         "source": "github",
